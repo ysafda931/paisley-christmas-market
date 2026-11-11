@@ -1,85 +1,90 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
-    </div>
+  <!-- NAVBAR: shows on every page -->
+  <header class="navbar">
+    <RouterLink to="/" class="logo">🎄 Paisley Christmas Market</RouterLink>
+    <nav>
+      <RouterLink to="/">Home</RouterLink>
+      <RouterLink to="/events">Events</RouterLink>
+      <RouterLink to="/plan-visit">Plan Visit</RouterLink>
+      <RouterLink to="/traders">Traders</RouterLink>
+      <RouterLink to="/tickets">Tickets</RouterLink>
+      <RouterLink to="/account">Account</RouterLink>
+    </nav>
   </header>
 
-  <RouterView />
+  <!-- PAGE CONTENT: changes depending on which link you click -->
+  <main>
+    <RouterView />
+  </main>
+
+  <!-- FOOTER: shows on every page -->
+  <footer class="footer">
+    <p>Contact: 0123 456 7890 | contactpmarket@email.com</p>
+    <p>
+      <a href="#">Privacy Policy</a> |
+      <a href="#">Twitter</a> ·
+      <a href="#">Instagram</a> ·
+      <a href="#">Facebook</a>
+    </p>
+  </footer>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
+.navbar {
+  background: var(--green);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .logo {
-  display: block;
-  margin: 0 auto 2rem;
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-decoration: none;
 }
 
 nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
-}
-
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
+  color: white;
+  text-decoration: none;
 }
 
-nav a:first-of-type {
-  border: 0;
+nav a:hover {
+  color: var(--gold);
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+/* Highlights the page you're currently on */
+nav a.router-link-exact-active {
+  color: var(--gold);
+  font-weight: bold;
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
+main {
+  min-height: 70vh;
+}
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+.footer {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
 
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
-
-    padding: 1rem 0;
-    margin-top: 1rem;
-  }
+.footer a {
+  color: var(--gold);
 }
 </style>
