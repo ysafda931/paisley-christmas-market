@@ -1,0 +1,24 @@
+from datetime import datetime
+from sqlmodel import SQLModel, Field
+
+class TraderApplicationBase(SQLModel):
+    full_name: str
+    business_name: str
+    description: str
+    email: str
+    phone: str
+    product_type: str
+    business_age: str
+    stall_type: str
+    stall_date: str
+    stall_size: str
+    consent: bool
+
+class TraderApplication(SQLModel, table="True"):
+    id: int | None = Field(default=None, primary_key=True)
+   
+    status: str = "pending"
+    created_at: datetime = Field(default_factory=datetime.now)
+
+class TraderApplicationCreate(TraderApplicationBase):
+    pass
