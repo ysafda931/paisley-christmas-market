@@ -1,8 +1,9 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends, HTTPException
+from sqlmodel import Session
 
-from database import create_db_and_tables
-import models
+from database import create_db_and_tables, get_session
+from models import TraderApplication, TraderApplicationCreate
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -14,3 +15,17 @@ app = FastAPI(lifespan=lifespan)
 @app.get("/")
 def home():
     return {"message": "Paisley Christmas Market API is running"}
+
+@app.post("/applications", response_model=TraderApplication)
+def create_application(
+    application: TraderApplicationCreate,
+    session: Session = Depends(get_session),
+):
+    if not application.consent:
+        raise HTTPException(status_code=400, detail="Consent is required to process your application")
+
+    db_application = TraderApplication.model_validate(application)
+    session.add(db_application)
+    session.commit()
+    session.refresh(db_application)
+    return db_application

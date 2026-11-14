@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from sqlmodel import SQLModel, Field
 
 class TraderApplicationBase(SQLModel):
@@ -14,11 +14,11 @@ class TraderApplicationBase(SQLModel):
     stall_size: str
     consent: bool
 
-class TraderApplication(SQLModel, table="True"):
+class TraderApplication(TraderApplicationBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
    
     status: str = "pending"
-    created_at: datetime = Field(default_factory=datetime.now)
-
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    
 class TraderApplicationCreate(TraderApplicationBase):
     pass
