@@ -1,17 +1,18 @@
 from datetime import datetime, timezone
 from sqlmodel import SQLModel, Field
+from pydantic import EmailStr
 
 class TraderApplicationBase(SQLModel):
-    full_name: str
-    business_name: str
-    description: str
-    email: str
-    phone: str
-    product_type: str
-    business_age: str
-    stall_type: str
-    stall_date: str
-    stall_size: str
+    full_name: str = Field(min_length=1)
+    business_name: str = Field(min_length=1)
+    description: str = Field(min_length=1)
+    email: EmailStr
+    phone: str = Field(min_length=7)
+    product_type: str = Field(min_length=1)
+    business_age: str = Field(min_length=1)
+    stall_type: str = Field(min_length=1)
+    stall_date: str = Field(min_length=1)
+    stall_size: str = Field(min_length=1)
     consent: bool
 
 class TraderApplication(TraderApplicationBase, table=True):
