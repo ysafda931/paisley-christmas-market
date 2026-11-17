@@ -22,3 +22,8 @@ class TraderApplication(TraderApplicationBase, table=True):
     
 class TraderApplicationCreate(TraderApplicationBase):
     pass
+
+from typing import Literal
+
+class StatusUpdate(SQLModel):
+    status: Literal["approved", "rejected"]

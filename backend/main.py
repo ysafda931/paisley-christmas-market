@@ -1,9 +1,9 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, HTTPException
-from sqlmodel import Session
+from sqlmodel import Session, select
 
 from database import create_db_and_tables, get_session
-from models import TraderApplication, TraderApplicationCreate
+from models import TraderApplication, TraderApplicationCreate, StatusUpdate
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -29,3 +29,30 @@ def create_application(
     session.commit()
     session.refresh(db_application)
     return db_application
+
+@app.get("/applications", response_model=list[TraderApplication])
+def list_applications(session: Session = Depends(get_session)):
+    return session.exec(select(TraderApplication)).all()
+
+@app.get("/applications/{application_id}", response_model=TraderApplication)
+def get_application(application_id: int, session: Session = Depends(get_session)):
+    application = session.get(TraderApplication, application_id)
+    if not application:
+        raise HTTPException(status_code=404, detail="Application not found")
+    return application
+
+@app.patch("/applications/{application_id}/status", response_model=TraderApplication)
+def update_status(
+    application_id: int,
+    update: StatusUpdate,
+    session: Session = Depends(get_session),
+):
+    application = session.get(TraderApplication, application_id)
+    if not application:
+        raise HTTPException(status_code=404, detail="Application not found")
+
+    application.status = update.status
+    session.add(application)
+    session.commit()
+    session.refresh(application)
+    return application
