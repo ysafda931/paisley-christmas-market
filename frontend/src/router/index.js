@@ -12,6 +12,7 @@ const router = createRouter({
     { path: '/account', name: 'account', component: () => import('../views/ComingSoonView.vue') },
     { path: '/admin', name: 'admin-login', component: () => import('../views/AdminLoginView.vue') },
     { path: '/admin/applications', name: 'admin-applications', component: () => import('../views/AdminApplicationsView.vue') },
+    { path: '/admin/applications/:id', name: 'admin-review', component: () => import('../views/AdminReviewView.vue') },
 
   ],
 })

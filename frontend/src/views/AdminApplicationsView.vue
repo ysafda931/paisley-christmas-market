@@ -22,12 +22,11 @@ onMounted(async () => {
 <template>
   <section class="admin">
     <h1>Trader applications</h1>
-
     <table>
       <thead>
         <tr>
           <th>Ref</th><th>Business</th><th>Product</th>
-          <th>Stall type</th><th>Submitted</th><th>Status</th>
+          <th>Stall type</th><th>Submitted</th><th>Status</th><th></th>
         </tr>
       </thead>
       <tbody>
@@ -38,6 +37,7 @@ onMounted(async () => {
           <td>{{ app.stall_type }}</td>
           <td>{{ new Date(app.created_at).toLocaleDateString('en-GB') }}</td>
           <td>{{ app.status }}</td>
+          <td><RouterLink :to="`/admin/applications/${app.id}`">View</RouterLink></td>
         </tr>
       </tbody>
     </table>
