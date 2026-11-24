@@ -10,6 +10,9 @@ const router = createRouter({
     { path: '/traders', name: 'traders', component: () => import('../views/TradersView.vue') },
     { path: '/tickets', name: 'tickets', component: () => import('../views/ComingSoonView.vue') },
     { path: '/account', name: 'account', component: () => import('../views/ComingSoonView.vue') },
+    { path: '/admin', name: 'admin-login', component: () => import('../views/AdminLoginView.vue') },
+    { path: '/admin/applications', name: 'admin-applications', component: () => import('../views/AdminApplicationsView.vue') },
+
   ],
 })
 
