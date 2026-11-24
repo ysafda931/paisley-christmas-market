@@ -1,10 +1,13 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, HTTPException
-from sqlmodel import Session, select
 from fastapi.middleware.cors import CORSMiddleware
-
 from database import create_db_and_tables, get_session
-from models import TraderApplication, TraderApplicationCreate, StatusUpdate
+from fastapi.security import OAuth2PasswordRequestForm
+from sqlmodel import Session, select
+
+from models import TraderApplication, TraderApplicationCreate, StatusUpdate, Admin
+from auth import verify_password, create_token, get_current_admin
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -38,11 +41,18 @@ def create_application(
     return db_application
 
 @app.get("/applications", response_model=list[TraderApplication])
-def list_applications(session: Session = Depends(get_session)):
+def list_applications(
+    session: Session = Depends(get_session),
+    admin: str = Depends(get_current_admin)
+):
     return session.exec(select(TraderApplication)).all()
 
 @app.get("/applications/{application_id}", response_model=TraderApplication)
-def get_application(application_id: int, session: Session = Depends(get_session)):
+def get_application(application_id: int,
+                    
+    session: Session = Depends(get_session),
+    admin: str = Depends(get_current_admin)  
+):
     application = session.get(TraderApplication, application_id)
     if not application:
         raise HTTPException(status_code=404, detail="Application not found")
@@ -53,6 +63,7 @@ def update_status(
     application_id: int,
     update: StatusUpdate,
     session: Session = Depends(get_session),
+    admin: str = Depends(get_current_admin)
 ):
     application = session.get(TraderApplication, application_id)
     if not application:
@@ -63,3 +74,13 @@ def update_status(
     session.commit()
     session.refresh(application)
     return application
+
+@app.post("/login")
+def login(
+    form: OAuth2PasswordRequestForm = Depends(),
+    session: Session = Depends(get_session),
+):
+    admin = session.exec(select(Admin).where(Admin.email == form.username)).first()
+    if not admin or not verify_password(form.password, admin.hashed_password):
+        raise HTTPException(status_code=401, detail="Incorrect email or password")
+    return {"access_token": create_token(admin.email), "token_type": "bearer"}
