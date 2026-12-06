@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { API_URL } from '../api.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -9,13 +10,13 @@ const message = ref('')
 const headers = { Authorization: `Bearer ${sessionStorage.getItem('token')}` }
 
 onMounted(async () => {
-  const response = await fetch(`http://127.0.0.1:8000/applications/${route.params.id}`, { headers })
+  const response = await fetch(`${API_URL}/applications/${route.params.id}`, { headers })
   if (response.status === 401) return router.push('/admin')
   app.value = await response.json()
 })
 
 async function setStatus(status) {
-  const response = await fetch(`http://127.0.0.1:8000/applications/${route.params.id}/status`, {
+  const response = await fetch(`${API_URL}/applications/${route.params.id}/status`, {
     method: 'PATCH',
     headers: { ...headers, 'Content-Type': 'application/json' },
     body: JSON.stringify({ status }),

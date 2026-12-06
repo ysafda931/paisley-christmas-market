@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { API_URL } from '../api.js'
 
 const email = ref('')
 const password = ref('')
@@ -11,7 +12,7 @@ async function login() {
   error.value = ''
   const body = new URLSearchParams({ username: email.value, password: password.value })
 
-  const response = await fetch('http://127.0.0.1:8000/login', { method: 'POST', body })
+  const response = await fetch(`${API_URL}/login`, { method: 'POST', body })
 
   if (response.ok) {
     const data = await response.json()

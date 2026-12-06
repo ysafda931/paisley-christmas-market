@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, ref } from 'vue'
+import { API_URL } from '../api.js'
 
 const form = reactive({
   full_name: '',
@@ -18,7 +19,7 @@ const form = reactive({
 const message = ref('')
 
 async function submitForm() {
-  const response = await fetch('http://127.0.0.1:8000/applications', {
+  const response = await fetch(`${API_URL}/applications`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(form),
