@@ -1,13 +1,14 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { API_URL } from '../api.js'
 
 const applications = ref([])
 const router = useRouter()
 
 onMounted(async () => {
   const token = sessionStorage.getItem('token')
-  const response = await fetch('http://127.0.0.1:8000/applications', {
+  const response = await fetch(`${API_URL}/applications`, {
     headers: { Authorization: `Bearer ${token}` },
   })
 
